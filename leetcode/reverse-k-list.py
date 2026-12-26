@@ -54,10 +54,10 @@ class Solution(object):
 def print_list(head):
     current = head
     while current:
-        print current.val,
-        print ' ',
+        print(current.val, end=' ')
+        print(' ', end=' ')
         current = current.next
-    print
+    print()
 
 head = ListNode(1)
 current = head

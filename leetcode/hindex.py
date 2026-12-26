@@ -11,4 +11,4 @@ class Solution(object):
         return 0
 
 s = Solution()
-print s.hIndex([1])
+print(s.hIndex([1]))

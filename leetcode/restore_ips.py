@@ -39,4 +39,4 @@ class Solution(object):
 
 
 s = Solution()
-print s.restoreIpAddresses('010010')
+print(s.restoreIpAddresses('010010'))

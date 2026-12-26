@@ -16,9 +16,9 @@ class Solution(object):
                 if ni > 0:
                     total += grid[mi][ni-1]
                 grid[mi][ni] = total
-                print mi, ni, total, grid
+                print(mi, ni, total, grid)
         return grid[-1][-1]
 
 s = Solution()
 
-print s.uniquePaths(3,3)
+print(s.uniquePaths(3,3))

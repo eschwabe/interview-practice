@@ -26,4 +26,4 @@ class Solution(object):
         return tbl[-1][-1]
 
 s = Solution()
-print s.isMatch('aab', 'c*a*b')
+print(s.isMatch('aab', 'c*a*b'))

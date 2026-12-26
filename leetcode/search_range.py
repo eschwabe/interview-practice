@@ -26,9 +26,9 @@ class Solution(object):
             return [lindex[0], rindex[0]]
 
     def bsearch(self, nums, start, end, target):
-        print start, end
+        print(start, end)
         while start <= end:
-            mid = start + (end-start)/2
+            mid = start + (end-start)//2
             if nums[mid] == target:
                 return [mid, start, end]
             elif nums[mid] > target:
@@ -39,4 +39,4 @@ class Solution(object):
         return [-1, start, end]
 
 s = Solution()
-print s.searchRange([2, 2], 2)
+print(s.searchRange([2, 2], 2))

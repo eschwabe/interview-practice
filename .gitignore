@@ -30,3 +30,9 @@
 
 # Debugging
 *.dSYM
+
+# Build output
+/build/
+/src/*
+!/src/*.*
+__pycache__/
