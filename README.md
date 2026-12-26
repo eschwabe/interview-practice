@@ -31,4 +31,4 @@ python3 leetcode/edit_distance.py    # run one Python solution
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except for `WeightedQuickUnionUF.java` and `WeightedQuickUnionHeight.java` in `coursera/algorithms-part1/union-find/`. Those come from Robert Sedgewick and Kevin Wayne's algs4 library and stay under the GNU GPL, version 3 or later, as their headers say.

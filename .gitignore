@@ -33,6 +33,21 @@
 
 # Build output
 /build/
-/src/*
-!/src/*.*
+/src/allsubsets
+/src/anagrams
+/src/convert
+/src/libds_btree
+/src/libds_list
+/src/philosophers
+/src/printlastlines
+/src/producerconsumer
+/src/reversewords
+/src/stablesort
+/src/stringcombinations
+/src/stringpermutations
+/src/zeromatrix
+/src/removechars
+/src/parenthesization
+/src/random_median
+/src/towers
 __pycache__/

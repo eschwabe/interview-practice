@@ -18,7 +18,7 @@ CI runs `make check` and `make syntax`.
 
 ## Conventions
 
-- A new C++ program in `src/` needs its own `main` and a line in `PROGS` in the `Makefile`; otherwise it is never built.
+- A new C++ program in `src/` needs its own `main` and a line in `PROGS` in the `Makefile`; otherwise it is never built. Add the program to `.gitignore` too.
 - Files in `leetcode/*.cpp` are bare `Solution` classes with no `main`, so they are only syntax-checked.
 - Python files run their example when executed, and must work on Python 3.
 - Include every standard header a C++ file uses. Older compilers let some through that current ones reject.
