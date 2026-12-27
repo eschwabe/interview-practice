@@ -1,0 +1,7 @@
+# File storage and sync
+
+Design a service like Dropbox. People put files in a folder on one device, and the files appear on their other devices.
+
+**Time:** 45 minutes
+
+Start by asking questions. When you finish, score yourself with the [rubric](../../guides/rubric.md) before you open the other files here, because they give the answer away.
