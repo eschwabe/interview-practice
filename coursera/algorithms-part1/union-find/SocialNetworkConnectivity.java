@@ -30,11 +30,11 @@
  */
 class SocialNetworkConnectivity {
 
-  private UnionFindUF uf;
+  private WeightedQuickUnionUF uf;
   private int numComponents;
 
   public SocialNetworkConnectivity(int N) {
-    uf = new QuickFindUF(N);
+    uf = new WeightedQuickUnionUF(N);
     numComponents = N;
   }
 
@@ -50,13 +50,16 @@ class SocialNetworkConnectivity {
   }
 
   public static void main(String[] args) {
+    // friendships in time order: timestamp, member, member
+    int[][] log = { {1, 0, 1}, {3, 2, 3}, {4, 1, 0}, {7, 1, 3}, {9, 4, 2}, {12, 0, 4} };
 
-    // initialize social network data structure with N sites
-
-    while (!f.isEmpty()) {
-      // read timestamp and relationship
-      // union relationship
-      // check if members fully connected
+    SocialNetworkConnectivity network = new SocialNetworkConnectivity(5);
+    for (int[] entry : log) {
+      network.addFriendship(entry[1], entry[2]);
+      if (network.fullyConnected()) {
+        System.out.println("All members connected at: " + entry[0]);
+        break;
+      }
     }
   }
 
