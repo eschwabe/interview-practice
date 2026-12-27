@@ -39,20 +39,20 @@ Save your notes in `attempts/`, starting from the [attempt template](templates/a
 
 ## Problems
 
-| # | Problem | Hard part | Status |
-| --- | --- | --- | --- |
-| 1 | [URL shortener](problems/url-shortener/prompt.md) | Unique keys, read-heavy traffic | Ready |
-| 2 | [Rate limiter](problems/rate-limiter/prompt.md) | Shared counters, failing open or closed | Ready |
-| 3 | [Notification system](problems/notification-system/prompt.md) | Fan-out, retries, duplicates | Ready |
-| 4 | [File storage and sync](problems/file-storage/prompt.md) | Large uploads, sync conflicts | Ready |
-| 5 | News feed | Fan-out on write or on read | Planned |
-| 6 | Chat | Persistent connections, ordering, offline delivery | Planned |
-| 7 | Ticket booking | Contention for the same seat, traffic spikes | Planned |
-| 8 | Metrics monitoring and alerting | High-volume ingestion, late data, alerting during an outage | Planned |
-| 9 | Document Q&A assistant | Retrieval quality, access control, cost per answer | Planned |
-| 10 | Multi-tenant SaaS platform | Tenant isolation, noisy neighbors | Planned |
-| 11 | Monolith migration to AWS | Safe cutover, data sync, team boundaries | Planned |
-| 12 | Multi-region failover | Recovery targets, replication lag, cost | Planned |
+| # | Problem | Hard part |
+| --- | --- | --- |
+| 1 | [URL shortener](problems/url-shortener/prompt.md) | Unique keys, read-heavy traffic |
+| 2 | [Rate limiter](problems/rate-limiter/prompt.md) | Shared counters, failing open or closed |
+| 3 | [Notification system](problems/notification-system/prompt.md) | Fan-out, retries, duplicates |
+| 4 | [File storage and sync](problems/file-storage/prompt.md) | Large uploads, sync conflicts |
+| 5 | [News feed](problems/news-feed/prompt.md) | Fan-out on write or on read |
+| 6 | [Chat](problems/chat/prompt.md) | Persistent connections, ordering, offline delivery |
+| 7 | [Ticket booking](problems/ticket-booking/prompt.md) | Contention for the same seat, traffic spikes |
+| 8 | [Metrics monitoring and alerting](problems/metrics-monitoring/prompt.md) | High-volume ingestion, late data, alerting during an outage |
+| 9 | [Document Q&A assistant](problems/document-qa/prompt.md) | Retrieval quality, access control, cost per answer |
+| 10 | [Multi-tenant SaaS platform](problems/multi-tenant-saas/prompt.md) | Tenant isolation, noisy neighbors |
+| 11 | [Monolith migration to AWS](problems/monolith-migration/prompt.md) | Safe cutover, data sync, team boundaries |
+| 12 | [Multi-region failover](problems/multi-region-failover/prompt.md) | Recovery targets, replication lag, cost |
 
 Each problem has three files. `prompt.md` is safe to read before you practice. **`interviewer.md` and `solution.md` give the answer away.**
 
