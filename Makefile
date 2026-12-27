@@ -22,7 +22,7 @@ PROGS+=src/towers
 CXX=g++
 CXXFLAGS=-Wall -Werror -std=c++11 -g -O0 -pthread
 
-.PHONY: all clean check syntax test
+.PHONY: all clean check syntax test test-java test-python
 
 all: $(PROGS)
 
@@ -63,15 +63,23 @@ syntax:
 	done; \
 	python3 -m compileall -q leetcode src
 
-# Build every Java file and run the unit tests
-JAVA_FILES=$(wildcard leetcode/*.java coursera/*/*.java coursera/*/*/*.java)
+# Run all the unit tests
+test: test-java test-python
 
-test:
+# Build every Java file and run the Java tests
+JAVA_FILES=$(wildcard leetcode/*.java leetcode/tests/*.java coursera/*/*.java coursera/*/*/*.java)
+
+test-java:
 	@mkdir -p build/test
 	javac -encoding UTF-8 -d build/test $(JAVA_FILES)
 	java -cp build/test UnionFindTest
 	java -cp build/test AlgorithmsTest
 	java -cp build/test LeetcodeTest
+
+# Run the Python tests, and show a solution's output only if its test fails
+test-python:
+	python3 -m unittest discover -b -s leetcode/tests
+	python3 -m unittest discover -b -s src/tests
 
 clean:
 	@rm -r $(PROGS) src/*.dSYM >/dev/null 2>&1 || echo "\033[0;32mCleaned\033[0m"

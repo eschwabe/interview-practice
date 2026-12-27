@@ -13,7 +13,8 @@ def generate_sets(s):
     return set_list
 
 
-base = set([1,2,3,4])
-out = generate_sets(base)
-for o in out:
-    print(o)
+if __name__ == '__main__':
+    base = set([1,2,3,4])
+    out = generate_sets(base)
+    for o in out:
+        print(o)

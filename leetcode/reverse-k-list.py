@@ -59,14 +59,15 @@ def print_list(head):
         current = current.next
     print()
 
-head = ListNode(1)
-current = head
-for i in range(2,5):
-    current.next = ListNode(i)
-    current = current.next
 
-s = Solution()
-print_list(head)
-new_head = s.reverseKGroup(head, 4)
-print_list(new_head)
+if __name__ == '__main__':
+    head = ListNode(1)
+    current = head
+    for i in range(2,5):
+        current.next = ListNode(i)
+        current = current.next
 
+    s = Solution()
+    print_list(head)
+    new_head = s.reverseKGroup(head, 4)
+    print_list(new_head)

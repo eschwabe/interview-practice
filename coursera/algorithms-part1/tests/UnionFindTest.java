@@ -2,8 +2,8 @@ import java.util.Random;
 import java.util.TreeSet;
 
 /**
- * Unit tests for the classes in this directory. Run them with `make test`. They use no test framework; a failed check throws, so the
- * program exits with an error.
+ * Unit tests for the classes in union-find/. Run them with `make test`. They use
+ * no test framework; a failed check throws, so the program exits with an error.
  */
 class UnionFindTest {
 

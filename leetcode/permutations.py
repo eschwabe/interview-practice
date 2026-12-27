@@ -16,12 +16,14 @@ class Solution(object):
     def permute_r(self, nums, cur, res):
         print(nums, cur)
         if not nums:
-            res.append(cur)
+            res.append(list(cur))
             return
         for i in range(len(nums)):
             cur.append(nums.pop())
             self.permute_r(nums, cur, res)
             nums.appendleft(cur.pop())
 
-s = Solution()
-s.permute([1,2,3])
+
+if __name__ == '__main__':
+    s = Solution()
+    s.permute([1,2,3])

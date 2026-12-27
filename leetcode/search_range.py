@@ -38,5 +38,7 @@ class Solution(object):
 
         return [-1, start, end]
 
-s = Solution()
-print(s.searchRange([2, 2], 2))
+
+if __name__ == '__main__':
+    s = Solution()
+    print(s.searchRange([2, 2], 2))

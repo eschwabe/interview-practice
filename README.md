@@ -12,19 +12,21 @@ These are practice answers, not a library. Some favor a clear approach over the 
 | `leetcode/` | LeetCode solutions, one file per problem |
 | `coursera/algorithms-part1/` | Job interview questions from the Princeton course |
 
+Unit tests are in a `tests/` directory inside each of these.
+
 ## Run
 
-Requires `g++` and `make`. The syntax check also needs Python 3, and the unit tests need a JDK.
+Requires `g++` and `make`. The syntax check also needs Python 3, and the unit tests need Python 3.8 or later and a JDK.
 
 ```sh
 make            # build the C++ programs in src/
 make check      # build them and run each one
 make syntax     # compile or parse the LeetCode C++ files and the Python files
-make test       # build all Java files and run their unit tests
+make test       # run the unit tests for the Java and Python files
 python3 leetcode/edit_distance.py    # run one Python solution
 ```
 
-`make check` fails if a program doesn't build or exits with an error. It doesn't compare the output with expected answers. `make test` does check answers, but only for the Java files.
+`make check` fails if a program doesn't build or exits with an error. It doesn't compare the output with expected answers. `make test` does check answers, but not for the C++ files.
 
 ## Further reading
 

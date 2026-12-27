@@ -28,11 +28,13 @@ class Solution(object):
                 output.append(i)
             else:
                 if i.start <= output[-1].end:
-                    output[-1].end = i.end
+                    output[-1].end = max(output[-1].end, i.end)
                 else:
                     output.append(i)
                     
         return output
 
-s = Solution()
-print(s.merge([Interval(1,4), Interval(0,4)]))
+
+if __name__ == '__main__':
+    s = Solution()
+    print(s.merge([Interval(1,4), Interval(0,4)]))

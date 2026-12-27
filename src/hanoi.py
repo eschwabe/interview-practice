@@ -16,5 +16,7 @@ src = [4,3,2,1]
 dest = []
 tmp = []
 
-print_current()
-move_disks(src, dest, tmp, len(src))
+
+if __name__ == '__main__':
+    print_current()
+    move_disks(src, dest, tmp, len(src))

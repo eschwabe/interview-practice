@@ -19,6 +19,8 @@ class Solution(object):
                 print(mi, ni, total, grid)
         return grid[-1][-1]
 
-s = Solution()
 
-print(s.uniquePaths(3,3))
+if __name__ == '__main__':
+    s = Solution()
+
+    print(s.uniquePaths(3,3))

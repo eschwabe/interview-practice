@@ -11,7 +11,9 @@ Standalone answers to interview practice problems in C++11, Python 3 and Java. F
 ```sh
 make check              # build and run the C++ programs in src/
 make syntax             # compile or parse the C++ files in leetcode/ and all Python files
-make test               # build all Java files and run their unit tests
+make test               # run all unit tests
+make test-java          # build all Java files and run their unit tests
+make test-python        # run the Python unit tests
 make src/anagrams       # build one program
 ```
 
@@ -21,7 +23,9 @@ CI runs `make check`, `make syntax` and `make test`.
 
 - A new C++ program in `src/` needs its own `main` and a line in `PROGS` in the `Makefile`; otherwise it is never built. Add the program to `.gitignore` too.
 - Files in `leetcode/*.cpp` are bare `Solution` classes with no `main`, so they are only syntax-checked.
-- Python files run their example when executed, and must work on Python 3.
+- Tests go in the `tests/` directory of `leetcode/`, `src/` or `coursera/algorithms-part1/`, never beside the solutions.
+- Python files run their example under `if __name__ == '__main__':`, so that the tests can import them, and must work on Python 3.
+- Python tests use `unittest`: `test_leetcode.py` and `test_src.py`. Other files named `test*.py` in the same directories are found automatically.
 - Include every standard header a C++ file uses. Older compilers let some through that current ones reject.
 - Java tests are plain Java: `UnionFindTest.java`, `AlgorithmsTest.java` (the rest of `coursera/`) and `LeetcodeTest.java`. A new test needs a call in its class's `main`, and a new test class needs a line in the `Makefile`; otherwise it never runs.
 - All Java files compile together, so class names must be unique across folders.
@@ -29,7 +33,7 @@ CI runs `make check`, `make syntax` and `make test`.
 
 ## Pitfalls
 
-- A passing `make check` or `make syntax` means the code built and, for `make check`, exited with 0, not that its answer is right. Only the Java files have unit tests.
+- A passing `make check` or `make syntax` means the code built and, for `make check`, exited with 0, not that its answer is right. The C++ files have no unit tests.
 - `src/printlastlines` needs a file and a line count; the `Makefile` passes them.
 - Don't copy code from Princeton's algs4 library. It is under the GPL, and this repository is MIT.
 

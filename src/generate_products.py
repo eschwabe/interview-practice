@@ -24,12 +24,14 @@ def products(input, num, index, output):
     for new_index in range(index+1, len(input)):
         products(input, num*input[new_index], new_index, output)
 
-input = [2, 11, 3, 4, 7, 8]
-output = []
+def all_products(input):
+    output = []
+    for index in range(len(input)):
+        products(input, input[index], index, output)
+    return output
 
-for index in range(len(input)):
-    products(input, input[index], index, output)
 
-print(sorted(output))
-print(len(output))
-
+if __name__ == '__main__':
+    output = all_products([2, 11, 3, 4, 7, 8])
+    print(sorted(output))
+    print(len(output))
