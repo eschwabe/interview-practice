@@ -1,8 +1,8 @@
 import java.util.Random;
+import java.util.TreeSet;
 
 /**
- * Unit tests for WeightedQuickUnionUF and WeightedQuickUnionHeight. Run them
- * with `make test`. They use no test framework; a failed check throws, so the
+ * Unit tests for the classes in this directory. Run them with `make test`. They use no test framework; a failed check throws, so the
  * program exits with an error.
  */
 class UnionFindTest {
@@ -170,6 +170,72 @@ class UnionFindTest {
     }
   }
 
+  // 4, 5 and 6 are removed before and after each other, so groups join both ways
+  static void testSuccessorSkipsRemoved() {
+    SuccessorWithDelete set = new SuccessorWithDelete(10);
+    checkEquals(4, set.successor(4), "nothing removed");
+    for (int x : new int[] {1, 2, 3, 5, 6, 4}) {
+      set.remove(x);
+    }
+    checkEquals(0, set.successor(0), "successor(0)");
+    for (int x = 1; x <= 7; ++x) {
+      checkEquals(7, set.successor(x), "successor(" + x + ")");
+    }
+    checkEquals(8, set.successor(8), "successor(8)");
+  }
+
+  // the last integer has no successor, so it can't be removed
+  static void testSuccessorLastInteger() {
+    SuccessorWithDelete set = new SuccessorWithDelete(3);
+    checkOutOfRange(() -> set.remove(2), "remove(2)");
+    checkEquals(2, set.successor(2), "successor(2)");
+  }
+
+  // compare with a sorted set
+  static void testSuccessorRandomRemovals() {
+    int N = 60;
+    Random random = new Random(1);
+    for (int round = 0; round < 50; ++round) {
+      SuccessorWithDelete set = new SuccessorWithDelete(N);
+      TreeSet<Integer> expected = new TreeSet<Integer>();
+      for (int i = 0; i < N; ++i) {
+        expected.add(i);
+      }
+      for (int r = 0; r < N; ++r) {
+        int removed = random.nextInt(N - 1);
+        set.remove(removed);
+        expected.remove(removed);
+        for (int x = 0; x < N; ++x) {
+          checkEquals(expected.ceiling(x), set.successor(x), "successor(" + x + ")");
+        }
+      }
+    }
+  }
+
+  // takes milliseconds in logarithmic time, but far over the limit in linear time
+  static void testSuccessorIsFast() {
+    int N = 200000;
+    long limit = 5000000000L;
+    long start = System.nanoTime();
+    SuccessorWithDelete set = new SuccessorWithDelete(N);
+    for (int x = 0; x < N - 1; ++x) {
+      set.remove(x);
+      checkEquals(x + 1, set.successor(0), "successor(0)");
+      check(System.nanoTime() - start < limit, "too slow: over 5 seconds at " + x + " removals");
+    }
+  }
+
+  static void testSocialNetwork() {
+    SocialNetworkConnectivity network = new SocialNetworkConnectivity(4);
+    check(!network.fullyConnected(), "no friendships");
+    network.addFriendship(0, 1);
+    network.addFriendship(2, 3);
+    network.addFriendship(1, 0);
+    check(!network.fullyConnected(), "two separate pairs, one repeated");
+    network.addFriendship(3, 0);
+    check(network.fullyConnected(), "pairs joined");
+  }
+
   public static void main(String[] args) {
     testSizeStartsSeparate();
     testSizeFindsLargest();
@@ -181,6 +247,11 @@ class UnionFindTest {
     testHeightOutOfRange();
     testHeightReachesBound();
     testRandomUnions();
-    System.out.println("All 10 union-find tests passed");
+    testSuccessorSkipsRemoved();
+    testSuccessorLastInteger();
+    testSuccessorRandomRemovals();
+    testSuccessorIsFast();
+    testSocialNetwork();
+    System.out.println("All 15 union-find tests passed");
   }
 }

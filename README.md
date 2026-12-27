@@ -20,11 +20,11 @@ Requires `g++` and `make`. The syntax check also needs a JDK and Python 3, and t
 make            # build the C++ programs in src/
 make check      # build them and run each one
 make syntax     # compile or parse the LeetCode, Java and Python files
-make test       # run the unit tests for the Java union-find classes
+make test       # build the Java files in union-find/ and run their unit tests
 python3 leetcode/edit_distance.py    # run one Python solution
 ```
 
-`make check` fails if a program doesn't build or exits with an error. It doesn't compare the output with expected answers. `make syntax` skips the Java files in `union-find/`. `make test` covers the two union-find classes there, but `SuccessorWithDelete.java` and `SocialNetworkConnectivity.java` (an incomplete sketch) aren't built.
+`make check` fails if a program doesn't build or exits with an error. It doesn't compare the output with expected answers. `make test` builds and tests the Java files in `union-find/`. `make syntax` compiles the other Java files, which have no tests.
 
 ## Further reading
 

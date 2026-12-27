@@ -53,7 +53,7 @@ check: $(PROGS)
 	exit $${FAILED}
 
 # Compile or parse the files that `check` does not build.
-# `test` covers the union-find classes. The other files in that folder are not built.
+# The Java files in union-find/ depend on each other, so `test` builds them together.
 CPP_FILES=$(wildcard leetcode/*.cpp)
 JAVA_FILES=$(filter-out $(wildcard coursera/*/union-find/*),$(wildcard leetcode/*.java coursera/*/*/*.java))
 
@@ -75,7 +75,7 @@ UNION_FIND=coursera/algorithms-part1/union-find
 
 test:
 	@mkdir -p build/test
-	javac -d build/test $(UNION_FIND)/WeightedQuickUnionUF.java $(UNION_FIND)/WeightedQuickUnionHeight.java $(UNION_FIND)/UnionFindTest.java
+	javac -encoding UTF-8 -d build/test $(wildcard $(UNION_FIND)/*.java)
 	java -cp build/test UnionFindTest
 
 clean:

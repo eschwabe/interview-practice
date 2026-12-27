@@ -17,19 +17,22 @@
 /*
   Solution:
   Use union find data structure to mark successor of each integer. When an
-  integer is removed, the union find data structure connects to the next
-  integer in the list (which may be farther up the list). Must be careful with
-  optimizations since connected component id is the successor integer.
-*/
+  integer is removed, it is connected to the next integer in the list (which
+  may already be connected to integers farther up the list). The successor is
+  then the largest integer in the connected component.
 
-import edu.princeton.cs.algs4.QuickFindUF;
+  Weighted quick union keeps the trees balanced, so union and find both take
+  logarithmic time. Weighting means the root of a tree is not always its
+  largest integer, so the largest is tracked separately for each root. See
+  findMax() in WeightedQuickUnionUF.java (in this directory).
+*/
 
 class SuccessorWithDelete {
 
-  private QuickFindUF uf;
+  private WeightedQuickUnionUF uf;
 
   public SuccessorWithDelete(int N) {
-    uf = new QuickFindUF(N);
+    uf = new WeightedQuickUnionUF(N);
   }
 
   public void remove(int x) {
@@ -37,7 +40,7 @@ class SuccessorWithDelete {
   }
 
   public int successor(int x) {
-    return uf.find(x);
+    return uf.findMax(x);
   }
 
   public static void main(String[] args) {
