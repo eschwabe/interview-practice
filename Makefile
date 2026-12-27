@@ -75,7 +75,7 @@ UNION_FIND=coursera/algorithms-part1/union-find
 
 test:
 	@mkdir -p build/test
-	javac -d build/test $(wildcard $(UNION_FIND)/*.java)
+	javac -encoding UTF-8 -d build/test $(wildcard $(UNION_FIND)/*.java)
 	java -cp build/test UnionFindTest
 
 clean:
