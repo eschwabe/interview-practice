@@ -51,3 +51,6 @@
 /src/random_median
 /src/towers
 __pycache__/
+
+# System design practice notes, kept local
+/system-design/attempts/

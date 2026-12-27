@@ -33,6 +33,16 @@ CI runs `make check`, `make syntax` and `make test`.
 - All Java files compile together, so class names must be unique across folders.
 - `src/` programs build with `-Wall -Werror`.
 
+## System design
+
+`system-design/` is Markdown only, so `make` and the tests don't cover it.
+
+- Each problem has `prompt.md`, `interviewer.md` and `solution.md`. Keep answers out of `prompt.md`, and out of replies to someone who is practicing.
+- Start a new problem from `system-design/templates/problem/` and add it to the table in `system-design/README.md`.
+- Name the kind of component before the AWS product, and check AWS limits and availability in the current documentation.
+- Draw diagrams in Mermaid. Write problems and solutions fresh rather than copying them from other guides.
+- `/mock-interview` is defined in `.claude/skills/mock-interview/`. Never commit anything in `system-design/attempts/`.
+
 ## Pitfalls
 
 - A passing `make check` or `make syntax` means the code built and, for `make check`, exited with 0, not that its answer is right. `make test` checks answers, except for `src/philosophers.cpp` and `src/producerconsumer.cpp`, which are threading demos.

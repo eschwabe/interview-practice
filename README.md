@@ -11,8 +11,9 @@ These are practice answers, not a library. Some favor a clear approach over the 
 | `src/` | Book problems, data structures and C++11 threading examples |
 | `leetcode/` | LeetCode solutions, one file per problem |
 | `coursera/algorithms-part1/` | Job interview questions from the Princeton course |
+| [`system-design/`](system-design/README.md) | System design practice problems and guides, using AWS |
 
-Unit tests are in a `tests/` directory inside each of these.
+Unit tests for the code are in a `tests/` directory inside each of the first three.
 
 ## Run
 
@@ -27,10 +28,6 @@ python3 leetcode/edit_distance.py    # run one Python solution
 ```
 
 `make check` fails if a program doesn't build or exits with an error. It doesn't compare the output with expected answers. `make test` does, for everything except the two threading programs, `src/philosophers.cpp` and `src/producerconsumer.cpp`.
-
-## Further reading
-
-- [System Design Primer](https://github.com/donnemartin/system-design-primer)
 
 ## License
 
