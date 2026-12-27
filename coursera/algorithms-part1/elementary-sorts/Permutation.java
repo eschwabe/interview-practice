@@ -18,7 +18,11 @@ import java.util.Arrays;
 
 class Permutation {
 
-  private static boolean isPermutation(int[] a, int[] b) {
+  static boolean isPermutation(int[] a, int[] b) {
+    if (a.length != b.length) {
+      return false;
+    }
+
     int[] a1 = new int[a.length];
     int[] b1 = new int[b.length];
     System.arraycopy(a, 0, a1, 0, a.length);
