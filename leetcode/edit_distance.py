@@ -28,9 +28,9 @@ class Solution(object):
                         dist[r][c] += 1
 
         for r in dist:
-            print r
+            print(r)
         return dist[-1][-1]
 
 s = Solution()
 
-print s.minDistance('zoologicoarchaeologist', 'zoogeologist')
+print(s.minDistance('zoologicoarchaeologist', 'zoogeologist'))

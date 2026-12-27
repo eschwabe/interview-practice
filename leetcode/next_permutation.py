@@ -25,4 +25,4 @@ class Solution(object):
 s = Solution()
 l = [1,3,2]
 s.nextPermutation(l)
-print l
+print(l)

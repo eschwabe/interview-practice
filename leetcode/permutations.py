@@ -14,7 +14,7 @@ class Solution(object):
         return res
     
     def permute_r(self, nums, cur, res):
-        print nums, cur
+        print(nums, cur)
         if not nums:
             res.append(cur)
             return

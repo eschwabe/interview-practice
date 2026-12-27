@@ -7,9 +7,6 @@ class Interval(object):
     def __repr__(self):
         return str(self.start) + ' ' + str(self.end)
 
-def cmp_interval(x, y):
-    return cmp(x.start, y.start)
-
 class Solution(object):
     def merge(self, intervals):
         """
@@ -21,9 +18,9 @@ class Solution(object):
             # if current start within previous interval range
                 # merge
             # otherwise add new interval
-        print intervals
-        intervals = sorted(intervals, cmp=cmp_interval)
-        print intervals
+        print(intervals)
+        intervals = sorted(intervals, key=lambda i: i.start)
+        print(intervals)
         
         output = []
         for i in intervals:
@@ -38,4 +35,4 @@ class Solution(object):
         return output
 
 s = Solution()
-print s.merge([Interval(1,4), Interval(0,4)])
+print(s.merge([Interval(1,4), Interval(0,4)]))
