@@ -22,7 +22,7 @@ PROGS+=src/towers
 CXX=g++
 CXXFLAGS=-Wall -Werror -std=c++11 -g -O0 -pthread
 
-.PHONY: all clean check syntax test test-java test-python
+.PHONY: all clean check syntax test test-cpp test-java test-python
 
 all: $(PROGS)
 
@@ -64,7 +64,26 @@ syntax:
 	python3 -m compileall -q leetcode src
 
 # Run all the unit tests
-test: test-java test-python
+test: test-cpp test-java test-python
+
+# Build each C++ test with checks for memory errors and undefined behavior
+CPP_TESTS=$(patsubst %.cpp,build/%,$(wildcard leetcode/tests/*_test.cpp src/tests/*_test.cpp))
+CPP_TEST_FLAGS=-std=c++11 -g -Isrc/tests -fsanitize=address,undefined -fno-sanitize-recover=all
+
+$(CPP_TESTS): build/% : %.cpp
+	@mkdir -p $(@D)
+	$(CXX) $(CPP_TEST_FLAGS) -MMD -MP -MF $@.d -MT $@ $< -o $@
+
+# Rebuild a test when its solution or a header changes
+-include $(CPP_TESTS:=.d)
+
+test-cpp: $(CPP_TESTS)
+	@FAILED=0; \
+	for TEST in $(CPP_TESTS); do \
+		$${TEST} || { echo "FAILED: $${TEST}"; FAILED=1; }; \
+	done; \
+	if [ $${FAILED} = 0 ]; then echo "All $(words $(CPP_TESTS)) C++ tests passed"; fi; \
+	exit $${FAILED}
 
 # Build every Java file and run the Java tests
 JAVA_FILES=$(wildcard leetcode/*.java leetcode/tests/*.java coursera/*/*.java coursera/*/*/*.java)
@@ -82,4 +101,5 @@ test-python:
 	python3 -m unittest discover -b -s src/tests
 
 clean:
+	@rm -rf build
 	@rm -r $(PROGS) src/*.dSYM >/dev/null 2>&1 || echo "\033[0;32mCleaned\033[0m"

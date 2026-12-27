@@ -61,6 +61,9 @@ int List::RemoveHead() {
   } else {
     int tmp = head_.get()->value;
     head_ = std::move(head_.get()->next);
+    if(head_.get() == nullptr) {
+      tail_ = nullptr;
+    }
     return tmp;
   }
 }
@@ -71,7 +74,7 @@ int List::RemoveTail() {
   } else if(head_.get() == tail_) {
     int tmp = tail_->value;
     tail_ = nullptr;
-    head_.release();
+    head_.reset();
     return tmp;
   } else {
     int tmp = tail_->value;
@@ -81,7 +84,7 @@ int List::RemoveTail() {
       prev = current;
       current = current->next.get();
     }
-    prev->next.release();
+    prev->next.reset();
     tail_ = prev;
     return tmp;
   }

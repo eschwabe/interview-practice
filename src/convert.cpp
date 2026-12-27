@@ -7,7 +7,8 @@ using namespace std;
 
 int StringToInt(const string& str) {
 
-    int value = 0;
+    // the digits of the smallest int don't fit in an int without the sign
+    long long value = 0;
     size_t index = 0;
     bool negate_flag = false;
 
@@ -32,7 +33,7 @@ int StringToInt(const string& str) {
 string IntToString(const int& value) {
 
     string str;
-    int tmp = value;
+    long long tmp = value;
     bool negate_flag = false;
 
     if(tmp < 0) {

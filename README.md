@@ -16,17 +16,17 @@ Unit tests are in a `tests/` directory inside each of these.
 
 ## Run
 
-Requires `g++` and `make`. The syntax check also needs Python 3, and the unit tests need Python 3.8 or later and a JDK.
+Requires `g++` and `make`. The syntax check also needs Python 3, and the unit tests need Python 3.8 or later, a JDK, and a compiler with address and undefined behavior sanitizers, such as GCC or Clang.
 
 ```sh
 make            # build the C++ programs in src/
 make check      # build them and run each one
 make syntax     # compile or parse the LeetCode C++ files and the Python files
-make test       # run the unit tests for the Java and Python files
+make test       # run the unit tests
 python3 leetcode/edit_distance.py    # run one Python solution
 ```
 
-`make check` fails if a program doesn't build or exits with an error. It doesn't compare the output with expected answers. `make test` does check answers, but not for the C++ files.
+`make check` fails if a program doesn't build or exits with an error. It doesn't compare the output with expected answers. `make test` does, for everything except the two threading programs, `src/philosophers.cpp` and `src/producerconsumer.cpp`.
 
 ## Further reading
 

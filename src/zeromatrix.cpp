@@ -3,12 +3,13 @@
 
 #include <iostream>
 #include <iomanip>
+#include <vector>
 
 using namespace std;
 
 void PropogateZeros(int* matrix[], int M, int N) {
-    bool* zrows = new bool[M];
-    bool* zcols = new bool[N];
+    vector<bool> zrows(M);
+    vector<bool> zcols(N);
     for(int row = 0; row < M; row++) {
         for(int col = 0; col < N; col++) {
             if(matrix[row][col] == 0) {

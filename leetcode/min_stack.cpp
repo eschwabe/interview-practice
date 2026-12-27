@@ -68,7 +68,7 @@ private:
     }
 
     void shrink() {
-        if(_index_top < _stack_size / 2) {
+        if(_stack_size > 1 && _index_top < _stack_size / 2) {
             _stack_size /= 2;
             resize();
         }
