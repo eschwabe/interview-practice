@@ -14,17 +14,17 @@ These are practice answers, not a library. Some favor a clear approach over the 
 
 ## Run
 
-Requires `g++` and `make`. The syntax check also needs a JDK and Python 3, and the unit tests need a JDK.
+Requires `g++` and `make`. The syntax check also needs Python 3, and the unit tests need a JDK.
 
 ```sh
 make            # build the C++ programs in src/
 make check      # build them and run each one
-make syntax     # compile or parse the LeetCode, Java and Python files
-make test       # build the Java files in union-find/ and run their unit tests
+make syntax     # compile or parse the LeetCode C++ files and the Python files
+make test       # build all Java files and run their unit tests
 python3 leetcode/edit_distance.py    # run one Python solution
 ```
 
-`make check` fails if a program doesn't build or exits with an error. It doesn't compare the output with expected answers. `make test` builds and tests the Java files in `union-find/`. `make syntax` compiles the other Java files, which have no tests.
+`make check` fails if a program doesn't build or exits with an error. It doesn't compare the output with expected answers. `make test` does check answers, but only for the Java files.
 
 ## Further reading
 

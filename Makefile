@@ -52,10 +52,8 @@ check: $(PROGS)
 	done; \
 	exit $${FAILED}
 
-# Compile or parse the files that `check` does not build.
-# The Java files in union-find/ depend on each other, so `test` builds them together.
+# Compile or parse the C++ and Python files that `check` does not build
 CPP_FILES=$(wildcard leetcode/*.cpp)
-JAVA_FILES=$(filter-out $(wildcard coursera/*/union-find/*),$(wildcard leetcode/*.java coursera/*/*/*.java))
 
 syntax:
 	@set -e; \
@@ -63,20 +61,17 @@ syntax:
 		echo ">> CHECK: $${FILE}"; \
 		$(CXX) -std=c++11 -fsyntax-only $${FILE}; \
 	done; \
-	for FILE in $(JAVA_FILES); do \
-		echo ">> CHECK: $${FILE}"; \
-		mkdir -p build/$${FILE}; \
-		javac -d build/$${FILE} $${FILE}; \
-	done; \
 	python3 -m compileall -q leetcode src
 
-# Run the unit tests
-UNION_FIND=coursera/algorithms-part1/union-find
+# Build every Java file and run the unit tests
+JAVA_FILES=$(wildcard leetcode/*.java coursera/*/*.java coursera/*/*/*.java)
 
 test:
 	@mkdir -p build/test
-	javac -encoding UTF-8 -d build/test $(wildcard $(UNION_FIND)/*.java)
+	javac -encoding UTF-8 -d build/test $(JAVA_FILES)
 	java -cp build/test UnionFindTest
+	java -cp build/test AlgorithmsTest
+	java -cp build/test LeetcodeTest
 
 clean:
 	@rm -r $(PROGS) src/*.dSYM >/dev/null 2>&1 || echo "\033[0;32mCleaned\033[0m"

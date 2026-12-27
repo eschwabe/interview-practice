@@ -10,8 +10,8 @@ Standalone answers to interview practice problems in C++11, Python 3 and Java. F
 
 ```sh
 make check              # build and run the C++ programs in src/
-make syntax             # compile or parse leetcode/, the Java files and the Python files
-make test               # build the Java files in union-find/ and run their unit tests
+make syntax             # compile or parse the C++ files in leetcode/ and all Python files
+make test               # build all Java files and run their unit tests
 make src/anagrams       # build one program
 ```
 
@@ -23,14 +23,14 @@ CI runs `make check`, `make syntax` and `make test`.
 - Files in `leetcode/*.cpp` are bare `Solution` classes with no `main`, so they are only syntax-checked.
 - Python files run their example when executed, and must work on Python 3.
 - Include every standard header a C++ file uses. Older compilers let some through that current ones reject.
-- `UnionFindTest.java` is plain Java. A new test needs a call in its `main`; otherwise it never runs.
+- Java tests are plain Java: `UnionFindTest.java`, `AlgorithmsTest.java` (the rest of `coursera/`) and `LeetcodeTest.java`. A new test needs a call in its class's `main`, and a new test class needs a line in the `Makefile`; otherwise it never runs.
+- All Java files compile together, so class names must be unique across folders.
 - `src/` programs build with `-Wall -Werror`.
 
 ## Pitfalls
 
-- A passing check means a program built and exited with 0, not that its answer is right.
+- A passing `make check` or `make syntax` means the code built and, for `make check`, exited with 0, not that its answer is right. Only the Java files have unit tests.
 - `src/printlastlines` needs a file and a line count; the `Makefile` passes them.
-- Only the Java files in `coursera/algorithms-part1/union-find/` have unit tests. The other Java files are compiled but never run.
 - Don't copy code from Princeton's algs4 library. It is under the GPL, and this repository is MIT.
 
 Changes to `master` go through a pull request.

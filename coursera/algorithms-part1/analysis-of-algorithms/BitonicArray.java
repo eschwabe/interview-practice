@@ -40,7 +40,7 @@ class BitonicArray {
     }
   }
 
-  private static int binarySearchPeak(int[] array, int start, int end) {
+  static int binarySearchPeak(int[] array, int start, int end) {
     int mid = (start + end) / 2;
     if (start == end) {
       return mid;
@@ -51,7 +51,7 @@ class BitonicArray {
     }
   }
 
-  private static boolean find(int[] array, int peak, int target) {
+  static boolean find(int[] array, int peak, int target) {
     return bitonicSearch(array, 0, peak, target, false) ||
       bitonicSearch(array, peak, array.length-1, target, true);
   }
