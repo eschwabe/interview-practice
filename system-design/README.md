@@ -30,6 +30,7 @@ Save your notes in `attempts/`, starting from the [attempt template](templates/a
 
 ## Guides
 
+- [Study guide](guides/study-guide.md): the core ideas in brief, with a study plan and questions to test yourself. Start here, and reread it before an interview
 - [Framework](guides/framework.md): the five stages of a 45-minute interview
 - [Roles](guides/roles.md): what changes for senior engineers, tech leads and managers
 - [Rubric](guides/rubric.md): how to score a session
