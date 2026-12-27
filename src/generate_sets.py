@@ -16,4 +16,4 @@ def generate_sets(s):
 base = set([1,2,3,4])
 out = generate_sets(base)
 for o in out:
-    print o
+    print(o)

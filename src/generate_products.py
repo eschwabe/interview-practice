@@ -12,8 +12,8 @@
 #
 #products(inputs, 1, 0, outputs)
 #
-#print sorted(outputs)
-#print len(outputs)
+#print(sorted(outputs))
+#print(len(outputs))
 
 # Generate all products from a list of prime numbers
 
@@ -30,6 +30,6 @@ output = []
 for index in range(len(input)):
     products(input, input[index], index, output)
 
-print sorted(output)
-print len(output)
+print(sorted(output))
+print(len(output))
 

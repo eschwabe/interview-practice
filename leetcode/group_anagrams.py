@@ -14,10 +14,10 @@ class Solution(object):
                 groups[key].append(s)
             else:
                 groups[key] = [s]
-        output = [g for g in groups.itervalues()]
+        output = [g for g in groups.values()]
         return output
 
 
 s = Solution()
-print s.groupAnagrams([''])
+print(s.groupAnagrams(['']))
 

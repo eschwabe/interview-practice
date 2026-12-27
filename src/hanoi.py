@@ -10,7 +10,7 @@ def move_disks(src, dest, tmp, n):
     move_disks(tmp, dest, src, n-1)
 
 def print_current():
-    print src, dest, tmp
+    print(src, dest, tmp)
 
 src = [4,3,2,1]
 dest = []
