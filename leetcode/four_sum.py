@@ -23,6 +23,8 @@ class Solution(object):
 
         return [s for s in results]
 
-s = Solution()
-#print(s.fourSum([0,0,0,0], 0))
-print(s.fourSum([2,1,0,-1], 2))
+
+if __name__ == '__main__':
+    s = Solution()
+    #print(s.fourSum([0,0,0,0], 0))
+    print(s.fourSum([2,1,0,-1], 2))

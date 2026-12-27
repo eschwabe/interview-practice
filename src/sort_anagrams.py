@@ -4,7 +4,9 @@
 def sort_anagrams(strings):
   return sorted(strings, key=sorted)
 
-strs = ['god', 'asdf', 'dog', 'asfd', 'asdflkjf', 'more', 'fas']
-strs_sorted = sort_anagrams(strs)
-print(strs)
-print(strs_sorted)
+
+if __name__ == '__main__':
+  strs = ['god', 'asdf', 'dog', 'asfd', 'asdflkjf', 'more', 'fas']
+  strs_sorted = sort_anagrams(strs)
+  print(strs)
+  print(strs_sorted)

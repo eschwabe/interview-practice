@@ -7,8 +7,10 @@ class Solution(object):
         citations.sort()
         for index in range(0, len(citations)):
             if citations[index] >= (len(citations)-index):
-                return citations[index]
+                return len(citations)-index
         return 0
 
-s = Solution()
-print(s.hIndex([1]))
+
+if __name__ == '__main__':
+    s = Solution()
+    print(s.hIndex([1]))

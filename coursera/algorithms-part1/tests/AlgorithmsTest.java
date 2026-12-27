@@ -11,9 +11,9 @@ import java.util.Random;
 import java.util.TreeSet;
 
 /**
- * Unit tests for the Java files in this directory, except union-find/, which
- * has its own. Run them with `make test`. They use no test framework; a failed
- * check throws, so the program exits with an error.
+ * Unit tests for the Java files in coursera/algorithms-part1/, except those in
+ * union-find/, which UnionFindTest covers. Run them with `make test`. They use
+ * no test framework; a failed check throws, so the program exits with an error.
  */
 class AlgorithmsTest {
 

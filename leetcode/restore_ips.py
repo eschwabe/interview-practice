@@ -38,5 +38,6 @@ class Solution(object):
                 break
 
 
-s = Solution()
-print(s.restoreIpAddresses('010010'))
+if __name__ == '__main__':
+    s = Solution()
+    print(s.restoreIpAddresses('010010'))

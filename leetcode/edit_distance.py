@@ -31,6 +31,8 @@ class Solution(object):
             print(r)
         return dist[-1][-1]
 
-s = Solution()
 
-print(s.minDistance('zoologicoarchaeologist', 'zoogeologist'))
+if __name__ == '__main__':
+    s = Solution()
+
+    print(s.minDistance('zoologicoarchaeologist', 'zoogeologist'))

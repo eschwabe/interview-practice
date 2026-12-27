@@ -3,7 +3,7 @@ import java.util.Arrays;
 import java.util.Random;
 
 /**
- * Unit tests for the Java files in this directory. Run them with `make test`.
+ * Unit tests for the Java files in leetcode/. Run them with `make test`.
  * They use no test framework; a failed check throws, so the program exits with
  * an error.
  */

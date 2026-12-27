@@ -25,5 +25,7 @@ class Solution(object):
 
         return tbl[-1][-1]
 
-s = Solution()
-print(s.isMatch('aab', 'c*a*b'))
+
+if __name__ == '__main__':
+    s = Solution()
+    print(s.isMatch('aab', 'c*a*b'))

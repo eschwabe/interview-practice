@@ -22,7 +22,9 @@ class Solution(object):
         else:
             nums.reverse()
 
-s = Solution()
-l = [1,3,2]
-s.nextPermutation(l)
-print(l)
+
+if __name__ == '__main__':
+    s = Solution()
+    l = [1,3,2]
+    s.nextPermutation(l)
+    print(l)
