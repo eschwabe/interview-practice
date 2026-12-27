@@ -13,6 +13,10 @@ public:
 
     string largestNumber(vector<int> &num) {
         sort(begin(num), end(num), CustomCompare);
+        if(!num.empty() && num[0] == 0) {
+            // the largest comes first, so all of them are zero
+            return "0";
+        }
         stringstream stream;
         for(auto i : num) {
             stream << i;

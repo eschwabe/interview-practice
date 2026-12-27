@@ -42,11 +42,7 @@ void MoveDisc(MyStack& source, MyStack& dest, MyStack& temp, int count) {
     if(count == 0) {
         return;
     }
-    if(count > 1) {
-        MoveDisc(source, dest, temp, count-1);
-    }
-
-    MoveDisc(dest, temp, source, count-1);
+    MoveDisc(source, temp, dest, count-1);
     dest.push(source.top());
     source.pop();
     PrintStacks(s_source, s_dest, s_temp);

@@ -21,31 +21,28 @@ public:
             }
         } else {
             bool number = false;
-            bool fraction = false;
-            bool exponent = false;
-            ReadPrefix(s, index);
-            if(index < tmp.size() && s[index] != '.') {
+            ReadPrefix(tmp, index);
+            if(index < tmp.size() && tmp[index] != '.') {
                 if(!ReadNumbers(tmp, index)) {
                     return false;
                 } else {
                     number = true;
                 }
             }
-            if(index < tmp.size() && s[index] == '.') {
+            if(index < tmp.size() && tmp[index] == '.') {
                 ++index;
-                if(!ReadNumbers(tmp, index) && !number) {
-                    return false;
-                } else {
-                    fraction = true;
+                if(ReadNumbers(tmp, index)) {
+                    number = true;
                 }
             }
-            if(index < tmp.size() && s[index] == 'e') {
+            if(!number) {
+                return false;
+            }
+            if(index < tmp.size() && tmp[index] == 'e') {
                 ++index;
-                ReadPrefix(s, index);
+                ReadPrefix(tmp, index);
                 if(!ReadNumbers(tmp, index)) {
                     return false;
-                } else {
-                    exponent = true;
                 }
             }
         }
@@ -78,7 +75,7 @@ public:
     bool ReadHex(const string& s, int& index) {
         bool valid = false;
         while(index < s.size()) {
-            if( !( (s[index] >= 'a' && s[index] <= 'z') || 
+            if( !( (s[index] >= 'a' && s[index] <= 'f') || 
                    (s[index] >= '0' && s[index] <= '9') ) ) {
                 break;           
             }

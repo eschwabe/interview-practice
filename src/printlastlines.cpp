@@ -13,9 +13,13 @@ void PrintLastLines(const string& filename, const int K) {
     ifstream filestream(filename);
     string tmp;
     vector<off_t> offsets;
-    offsets.push_back(0);
+    off_t line_start = 0;
     while(getline(filestream, tmp)) {
-        offsets.push_back(filestream.tellg());
+        offsets.push_back(line_start);
+        line_start = filestream.tellg();
+    }
+    if(offsets.empty()) {
+        return;
     }
     size_t start_line = (static_cast<size_t>(K) < offsets.size()) ? (offsets.size() - static_cast<size_t>(K)) : 0;
     filestream.clear();

@@ -86,7 +86,7 @@ void BinaryTree::InsertNode(NodePtr& ptr) {
 
 bool BinaryTree::Remove(const int& value) {
   Node* current = root_.get();
-  if(current->value == value) {
+  if(current != nullptr && current->value == value) {
     NodePtr right_tmp(std::move(current->right));
     root_ = std::move(current->left);
     InsertNode(right_tmp);
