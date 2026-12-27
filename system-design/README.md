@@ -34,17 +34,17 @@ Save your notes in `attempts/`, starting from the [attempt template](templates/a
 - [Roles](guides/roles.md): what changes for senior engineers, tech leads and managers
 - [Rubric](guides/rubric.md): how to score a session
 - [Running a mock](guides/running-a-mock.md): instructions for the interviewer
-
-Planned: estimation and AWS building blocks.
+- [Estimation](guides/estimation.md): which numbers to work out, with examples
+- [AWS building blocks](guides/aws-building-blocks.md): which service to use, its limits, and what to avoid
 
 ## Problems
 
 | # | Problem | Hard part | Status |
 | --- | --- | --- | --- |
 | 1 | [URL shortener](problems/url-shortener/prompt.md) | Unique keys, read-heavy traffic | Ready |
-| 2 | Rate limiter | Shared counters, failing open or closed | Planned |
-| 3 | Notification system | Fan-out, retries, duplicates | Planned |
-| 4 | File storage and sync | Large uploads, sync conflicts | Planned |
+| 2 | [Rate limiter](problems/rate-limiter/prompt.md) | Shared counters, failing open or closed | Ready |
+| 3 | [Notification system](problems/notification-system/prompt.md) | Fan-out, retries, duplicates | Ready |
+| 4 | [File storage and sync](problems/file-storage/prompt.md) | Large uploads, sync conflicts | Ready |
 | 5 | News feed | Fan-out on write or on read | Planned |
 | 6 | Chat | Persistent connections, ordering, offline delivery | Planned |
 | 7 | Ticket booking | Contention for the same seat, traffic spikes | Planned |
